@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seyha Portfolio Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50 min-h-screen">
+
+  <div class="max-w-7xl mx-auto p-6 md:p-8">
+    <div class="flex items-center justify-between mb-10">
+      <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+        Bun Chanseyha Portfolio Admin
+      </h1>
+      <div class="text-sm text-gray-500">v2.0</div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login" class="max-w-md mx-auto mt-16 bg-white p-10 rounded-3xl shadow-xl">
+      <div class="text-center mb-8">
+        <i class="fas fa-lock text-5xl text-pink-500 mb-4"></i>
+        <h2 class="text-2xl font-bold text-gray-800">Admin Login</h2>
+        <p class="text-gray-500 mt-2">Only for Bun Chanseyha</p>
+      </div>
+      
+      <input id="pass" type="password" 
+             placeholder="Enter admin password" 
+             class="w-full p-4 rounded-2xl border border-gray-200 focus:border-pink-500 outline-none text-lg mb-6">
+      
+      <button onclick="login()" 
+              class="w-full bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white py-4 rounded-2xl font-bold text-lg transition">
+        Login to Dashboard
+      </button>
+      
+      <p class="text-center text-xs text-gray-400 mt-6">
+        Current Password: <span class="font-mono text-pink-600">Seyha2026!</span>
+      </p>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main" class="hidden">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8 bg-white p-6 rounded-3xl shadow">
+        <div class="flex items-center gap-3">
+          <span class="text-gray-600">Total Visitors:</span>
+          <span id="visitors" class="font-bold text-2xl text-pink-600"></span>
+        </div>
+        <button onclick="logout()" 
+                class="flex items-center gap-2 text-red-500 hover:text-red-600 font-medium">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Hero Editor -->
+      <div class="bg-white p-8 rounded-3xl shadow mb-12">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+          <i class="fas fa-home text-pink-500"></i> Hero Section
+        </h2>
+        <div class="grid gap-4">
+          <input id="heroTitle" placeholder="Hero Title (HTML allowed)" 
+                 class="border p-4 rounded-2xl w-full focus:border-pink-500 outline-none">
+          <textarea id="heroSubtitle" placeholder="Hero Subtitle" rows="2"
+                    class="border p-4 rounded-2xl w-full focus:border-pink-500 outline-none"></textarea>
+          <button onclick="saveHero()" 
+                  class="bg-pink-500 hover:bg-pink-600 text-white py-4 rounded-2xl font-bold">
+            Save Hero Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- About Editor -->
+      <div class="bg-white p-8 rounded-3xl shadow mb-12">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+          <i class="fas fa-user text-pink-500"></i> About Section
+        </h2>
+        <div class="grid gap-4">
+          <textarea id="aboutText1" rows="4" placeholder="About Text 1"
+                    class="border p-4 rounded-2xl w-full focus:border-pink-500 outline-none"></textarea>
+          <textarea id="aboutText2" rows="4" placeholder="About Text 2"
+                    class="border p-4 rounded-2xl w-full focus:border-pink-500 outline-none"></textarea>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-600 mb-2">About Image</label>
+            <input type="file" id="aboutImage" accept="image/*" 
+                   class="block w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-6 file:rounded-2xl file:border-0 file:bg-pink-100 file:text-pink-700">
+          </div>
+          
+          <button onclick="saveAbout()" 
+                  class="bg-pink-500 hover:bg-pink-600 text-white py-4 rounded-2xl font-bold">
+            Save About Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- Contact Editor -->
+      <div class="bg-white p-8 rounded-3xl shadow mb-12">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+          <i class="fas fa-address-book text-pink-500"></i> Contact Information
+        </h2>
+        <div class="grid gap-4">
+          <input id="contactEmail" placeholder="Email" class="border p-4 rounded-2xl w-full">
+          <input id="contactTelegram" placeholder="Telegram Link" class="border p-4 rounded-2xl w-full">
+          <input id="contactLinkedIn" placeholder="LinkedIn Link" class="border p-4 rounded-2xl w-full">
+          <input id="contactPhone" placeholder="Phone Number" class="border p-4 rounded-2xl w-full">
+          <button onclick="saveContact()" 
+                  class="bg-pink-500 hover:bg-pink-600 text-white py-4 rounded-2xl font-bold">
+            Save Contact Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- Experience Management -->
+      <div class="bg-white p-8 rounded-3xl shadow mb-12">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+          <i class="fas fa-briefcase text-pink-500"></i>
+          Manage Experience Cards
+        </h2>
+
+        <div class="grid gap-6" id="expList"></div>
+
+        <!-- Add / Edit Form -->
+        <div class="mt-12 border-t pt-10">
+          <h3 class="font-semibold text-xl mb-6 text-gray-700" id="formTitle">Add New Experience Card</h3>
+          
+          <div class="grid md:grid-cols-2 gap-4">
+            <input id="newDate" placeholder="Date (e.g. Jun – Sep 2025)" 
+                   class="border p-4 rounded-2xl w-full focus:border-pink-500 outline-none">
+            <input id="newTitle" placeholder="Job Title" 
+                   class="border p-4 rounded-2xl w-full focus:border-pink-500 outline-none">
+          </div>
+          <input id="newCompany" placeholder="Company / Organization" 
+                 class="border p-4 rounded-2xl w-full mt-4 focus:border-pink-500 outline-none">
+          
+          <textarea id="newDesc" placeholder="Short description of the experience" 
+                    class="border p-4 rounded-2xl w-full mt-4 focus:border-pink-500 outline-none" rows="3"></textarea>
+          
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-600 mb-2">Experience Image</label>
+            <input type="file" id="newImage" accept="image/*" 
+                   class="block w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-6 file:rounded-2xl file:border-0 file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200">
+          </div>
+
+          <button onclick="saveExperience()" id="saveBtn"
+                  class="mt-8 bg-green-500 hover:bg-green-600 text-white px-10 py-4 rounded-2xl font-bold flex items-center gap-3">
+            <i class="fas fa-plus"></i> Add New Experience Card
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="bg-white p-8 rounded-3xl shadow">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+          <i class="fas fa-inbox text-pink-500"></i>
+          Messages Inbox (<span id="msgCount" class="text-pink-600"></span>)
+        </h2>
+        <div id="msgList" class="space-y-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSWORD = "Seyha2026!";
+    let currentEditId = null;
+
+    async function login() {
+      const input = document.getElementById('pass').value.trim();
+      if (input === PASSWORD) {
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('main').classList.remove('hidden');
+        await loadDashboard();
+      } else {
+        alert("❌ Wrong password!");
+        document.getElementById('pass').value = "";
+      }
+    }
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch('/api/data');
+        window.data = await res.json();
+
+        // Fill form fields with current data
+        document.getElementById('visitors').textContent = window.data.visitors || 0;
+        document.getElementById('heroTitle').value = window.data.hero?.title || '';
+        document.getElementById('heroSubtitle').value = window.data.hero?.subtitle || '';
+        document.getElementById('aboutText1').value = window.data.about?.text1 || '';
+        document.getElementById('aboutText2').value = window.data.about?.text2 || '';
+        document.getElementById('contactEmail').value = window.data.contactInfo?.email || '';
+        document.getElementById('contactTelegram').value = window.data.contactInfo?.telegram || '';
+        document.getElementById('contactLinkedIn').value = window.data.contactInfo?.linkedin || '';
+        document.getElementById('contactPhone').value = window.data.contactInfo?.phone || '';
+
+        renderExperiencesAdmin();
+        renderMessages();
+      } catch (err) {
+        console.error(err);
+        alert("Cannot connect to server.\nMake sure 'node server.js' is running.");
+      }
+    }
+
+    // ==================== HERO ====================
+    async function saveHero() {
+      const data = {
+        title: document.getElementById('heroTitle').value.trim(),
+        subtitle: document.getElementById('heroSubtitle').value.trim()
+      };
+      await fetch('/api/hero', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      alert("✅ Hero section updated!");
+    }
+
+    // ==================== ABOUT ====================
+    async function saveAbout() {
+      const fileInput = document.getElementById('aboutImage');
+      let imageUrl = null;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const result = await res.json();
+        imageUrl = result.imageUrl;
+      }
+
+      const data = {
+        text1: document.getElementById('aboutText1').value.trim(),
+        text2: document.getElementById('aboutText2').value.trim(),
+        ...(imageUrl && { image: imageUrl })
+      };
+
+      await fetch('/api/about', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      alert("✅ About section updated!");
+    }
+
+    // ==================== CONTACT ====================
+    async function saveContact() {
+      const data = {
+        email: document.getElementById('contactEmail').value.trim(),
+        telegram: document.getElementById('contactTelegram').value.trim(),
+        linkedin: document.getElementById('contactLinkedIn').value.trim(),
+        phone: document.getElementById('contactPhone').value.trim()
+      };
+      await fetch('/api/contact', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      alert("✅ Contact information updated!");
+    }
+
+    // ==================== EXPERIENCES ====================
+    function renderExperiencesAdmin() {
+      const container = document.getElementById('expList');
+      container.innerHTML = '';
+
+      if (!window.data.experiences || window.data.experiences.length === 0) {
+        container.innerHTML = `<p class="text-gray-400 text-center py-12">No experiences yet. Add one below.</p>`;
+        return;
+      }
+
+      window.data.experiences.forEach(exp => {
+        const div = document.createElement('div');
+        div.className = "border border-gray-200 rounded-3xl p-6 flex flex-col md:flex-row gap-6 hover:border-pink-300 transition";
+        div.innerHTML = `
+          <img src="${exp.image}" class="w-full md:w-40 h-40 object-cover rounded-2xl flex-shrink-0" alt="${exp.title}">
+          <div class="flex-1">
+            <div class="font-bold text-lg">${exp.title}</div>
+            <div class="text-pink-600 font-medium">${exp.company}</div>
+            <div class="text-sm text-gray-500">${exp.date}</div>
+            <p class="text-gray-600 mt-3">${exp.description}</p>
+            <div class="mt-6 flex gap-4">
+              <button onclick="startEdit(${exp.id})" class="text-blue-600 hover:underline flex items-center gap-1">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button onclick="deleteExperience(${exp.id})" class="text-red-500 hover:underline flex items-center gap-1">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function saveExperience() {
+      const fileInput = document.getElementById('newImage');
+      let imageUrl = null;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        const uploadRes = await fetch('/api/upload', { method: 'POST', body: formData });
+        const result = await uploadRes.json();
+        imageUrl = result.imageUrl;
+      }
+
+      const expData = {
+        date: document.getElementById('newDate').value.trim(),
+        title: document.getElementById('newTitle').value.trim(),
+        company: document.getElementById('newCompany').value.trim(),
+        description: document.getElementById('newDesc').value.trim(),
+        ...(imageUrl && { image: imageUrl })
+      };
+
+      if (currentEditId) {
+        await fetch(`/api/experiences/${currentEditId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(expData)
+        });
+        alert("✅ Experience updated successfully!");
+      } else {
+        await fetch('/api/experiences', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(expData)
+        });
+        alert("✅ New experience card added!");
+      }
+
+      resetForm();
+      await loadDashboard();
+    }
+
+    function startEdit(id) {
+      const exp = window.data.experiences.find(e => e.id === id);
+      if (!exp) return;
+
+      currentEditId = id;
+      document.getElementById('formTitle').textContent = "Edit Experience Card";
+      document.getElementById('newDate').value = exp.date || '';
+      document.getElementById('newTitle').value = exp.title || '';
+      document.getElementById('newCompany').value = exp.company || '';
+      document.getElementById('newDesc').value = exp.description || '';
+
+      document.getElementById('saveBtn').innerHTML = `<i class="fas fa-save"></i> Update Experience Card`;
+    }
+
+    function resetForm() {
+      currentEditId = null;
+      document.getElementById('formTitle').textContent = "Add New Experience Card";
+      document.getElementById('newDate').value = '';
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newCompany').value = '';
+      document.getElementById('newDesc').value = '';
+      document.getElementById('newImage').value = '';
+      document.getElementById('saveBtn').innerHTML = `<i class="fas fa-plus"></i> Add New Experience Card`;
+    }
+
+    async function deleteExperience(id) {
+      if (confirm("Delete this card permanently?")) {
+        await fetch(`/api/experiences/${id}`, { method: 'DELETE' });
+        await loadDashboard();
+      }
+    }
+
+    // ==================== MESSAGES ====================
+    function renderMessages() {
+      const container = document.getElementById('msgList');
+      container.innerHTML = '';
+      document.getElementById('msgCount').textContent = window.data.messages ? window.data.messages.length : 0;
+
+      if (!window.data.messages || window.data.messages.length === 0) {
+        container.innerHTML = `<p class="text-gray-400 py-12 text-center">No messages yet.</p>`;
+        return;
+      }
+
+      window.data.messages.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `p-6 rounded-3xl border ${msg.read ? 'bg-gray-50' : 'bg-white border-pink-200'}`;
+        div.innerHTML = `
+          <div class="flex justify-between items-start">
+            <div>
+              <strong class="text-lg">${msg.name}</strong><br>
+              <span class="text-pink-600">${msg.email}</span>
+            </div>
+            <div class="text-xs text-gray-500">${msg.date}</div>
+          </div>
+          <p class="mt-4 text-gray-700">${msg.message}</p>
+          <div class="mt-6 flex gap-6 text-sm">
+            <button onclick="markRead(${msg.id})" class="text-blue-600 hover:underline">Mark as Read</button>
+            <button onclick="deleteMessage(${msg.id})" class="text-red-500 hover:underline">Delete</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function markRead(id) {
+      await fetch(`/api/messages/${id}/read`, { method: 'PATCH' });
+      await loadDashboard();
+    }
+
+    async function deleteMessage(id) {
+      if (confirm("Delete this message?")) {
+        await fetch(`/api/messages/${id}`, { method: 'DELETE' });
+        await loadDashboard();
+      }
+    }
+
+    function logout() {
+      if (confirm("Are you sure you want to logout?")) location.reload();
+    }
+
+    // Enter key support
+    document.getElementById('pass').addEventListener('keypress', e => {
+      if (e.key === "Enter") login();
+    });
+  </script>
+</body>
+</html>
