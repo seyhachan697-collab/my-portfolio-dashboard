@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cambodia Academy of Digital Technology – Seyha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(to bottom right, #fdf2f8, #f8fafc);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s cubic-bezier(0.17, 0.55, 0.55, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .reveal.slide-left  { transform: translateX(-80px); }
+      .reveal.slide-right { transform: translateX( 80px); }
+      .reveal.active.slide-left,
+      .reveal.active.slide-right { transform: translateX(0); }
+    }
+
+    .card-hover {
+      transition: all 0.4s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.2);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.5) 100%);
+    }
+
+    @media (max-width: 640px) {
+      section { padding-top: 4rem; padding-bottom: 4rem; }
+      .hero-image { height: 260px; }
+      .hero-image img { height: 100%; object-position: center; }
+    }
+  </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen">
+
+<!-- ─── NAVBAR ──────────────────────────────────────────────────────────────── -->
+<!-- ─── NAVBAR ──────────────────────────────────────────────────────────────── -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-pink-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex justify-between items-center">
+    <a href="index.html" class="font-extrabold text-2xl md:text-3xl tracking-tight 
+           bg-gradient-to-r from-pink-400 via-pink-500 to-pink-600 
+           bg-clip-text text-transparent"> Bun Chanseyha</a>
+    
+    <div class="hidden md:flex items-center gap-8 lg:gap-10">
+      <a href="index.html#about" class="text-slate-600 hover:text-pink-500 transition font-bold text-sm uppercase tracking-widest">About</a>
+      <a href="index.html#education" class="text-slate-600 hover:text-pink-500 transition font-bold text-sm uppercase tracking-widest">Education</a>
+      <a href="index.html#experience" class="text-slate-600 hover:text-pink-500 transition font-bold text-sm uppercase tracking-widest">Experience</a>
+      <a href="index.html#experience" class="text-slate-600 hover:text-pink-500 transition font-bold text-sm uppercase tracking-widest">Skill</a>
+      <a href="index.html#contact" class="text-slate-600 hover:text-pink-500 transition font-bold text-sm uppercase tracking-widest">Contact</a>
+    </div>
+
+    <button id="hamburgerBtn" class="md:hidden p-2 text-slate-800 hover:text-pink-500 transition focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="md:hidden fixed inset-x-0 top-[4.5rem] bg-white/95 backdrop-blur-xl shadow-xl -translate-y-full transition-transform duration-400 ease-out z-40">
+  <div class="flex flex-col items-center py-12 space-y-10 text-xl font-medium text-slate-700">
+    <a href="index.html#about" onclick="closeMenu()" class="hover:text-pink-500 transition">About</a>
+    <a href="index.html#education" onclick="closeMenu()" class="hover:text-pink-500 transition">Education</a>
+    <a href="index.html#experience" onclick="closeMenu()" class="hover:text-pink-500 transition">Experience</a>
+    <a href="index.html#skill" onclick="closeMenu()" class="hover:text-pink-500 transition">Skill</a>
+    <a href="index.html#contact" onclick="closeMenu()" class="hover:text-pink-500 transition">Contact</a>
+  </div>
+</div>
+
+<!-- ─── MAIN CONTENT ────────────────────────────────────────────────────────── -->
+<section class="pt-28 pb-12 px-5 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <a href="index.html#education" class="inline-block text-pink-500 hover:text-pink-600 font-semibold text-base sm:text-lg mb-6 transition">
+      ← Return 
+    </a>
+
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-pink-50/50">
+
+      <!-- Hero Image with overlay -->
+      <div class="hero-image relative h-64 sm:h-80 md:h-96 lg:h-[460px]">
+        <img 
+          src="sunny wu.webp" 
+          alt="Cambodia Academy of Digital Technology – Digital Business Program" 
+          class="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div class="hero-gradient absolute inset-0"></div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="p-6 sm:p-10 md:p-12 lg:p-16">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="reveal text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-gray-900">
+           Sonny Wu Samrong Thom High School
+          </h1>
+
+          <div class="reveal w-16 h-1.5 bg-pink-500 rounded-full mb-6"></div>
+
+          <h2 class="reveal text-xl sm:text-2xl md:text-3xl font-bold text-pink-600 mb-6">
+            Secondary and Upper Secondary Education
+          </h2>
+
+          <p class="reveal text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed mb-10">
+             Completed secondary and upper secondary education at Sonny Wu Samrong Thom High School, where I developed a strong academic foundation in both science and language studies. During this time, I built essential skills in <strong>critical thinking, communication, and problem-solving</strong> through subjects such as Mathematics, English, and Science & Technology.
+          </p>
+
+          <hr class="reveal border-t border-gray-200 my-10" />
+
+          <div class="reveal grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
+            <!-- Column 1 -->
+            <div class="space-y-8">
+   <div class="courses-container">
+    <div class="course-col">
+         <h3 class="text-lg sm:text-xl font-semibold text-pink-600 mb-5 uppercase tracking-wide">
+                  Key Course
+                </h3>
+        <!-- Courses -->
+            <ul>
+                <ul class="space-y-3.5 text-gray-700 text-base sm:text-lg"></ul>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>
+                Mathematics</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>
+                    Khmer Literature</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Biology</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Chemistry</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Physics</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>History</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>English Literature</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Geography</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Earth Science</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Home Economics</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Physical Education</li>
+            </ul>
+        </div>
+              </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="space-y-8">
+        <div class="course-col">
+             <h3 class="text-lg sm:text-xl font-semibold text-pink-600 mb-5 uppercase tracking-wide">
+                  Achievement
+                </h3>
+            <ul>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Achieved Grade D in BacII National Examination</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Developed a strong academic foundation in core subjects</li>
+                <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✓</span>Demonstrated consistency, discipline, and dedication in studies</li>
+            </ul>
+              </div>
+            </div>
+          </div>
+  </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-400 py-10 text-center mt-12">
+  <p>© 2026 Seyha – Digital Business & Marketing</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function toggleMenu() {
+    mobileMenu.classList.toggle('-translate-y-full');
+  }
+
+  function closeMenu() {
+    mobileMenu.classList.add('-translate-y-full');
+  }
+
+  // Toggle on click
+  hamburger.addEventListener('click', toggleMenu);
+
+  // Optional: close menu when clicking outside (improves UX)
+  document.addEventListener('click', function(event) {
+    if (!mobileMenu.contains(event.target) && !hamburger.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('active');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

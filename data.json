@@ -1,0 +1,116 @@
+{
+  "visitors": 12,
+  "hero": {
+    "title": "Welcome to My <br><span class='text-pink-500'>Portfolio</span>",
+    "subtitle": "Digital Business student focused on Marketing Strategy and Professional Content Creation."
+  },
+  "about": {
+    "text1": "I’m a third-year Digital Business student at CADT, specializing in E-Commerce. I enjoy turning creative ideas into engaging content and strategic campaigns that deliver real results. By combining creativity with consistency and data-driven decision-making, I aim to help brands grow their online presence.",
+    "text2": "I’m passionate about exploring the latest trends in digital marketing and experimenting with different content formats, from short videos to social media campaigns. Through both academic projects and hands-on experience, I’ve developed the skills to craft strategies that are not only creative but also measurable and impactful.",
+    "image": "White Simple Student CV Resume (3).jpg"
+  },
+  "experiences": [
+    {
+      "id": 1,
+      "date": "Jun – Sep 2025",
+      "title": "Content Creator & Writer",
+      "company": "Little Duckling | Passion Group",
+      "description": "A hands-on internship focused on social media content creation, digital marketing, and brand communication.",
+      "image": "IMG_8937.JPG",
+      "items": [
+        "Planned and managed monthly social media content calendars",
+        "Created captions, short-form videos, and visual content using Canva and CapCut",
+        "Scheduled and published posts to maintain consistent online presence"
+      ]
+    },
+    {
+      "id": 2,
+      "date": "CADT Project",
+      "title": "Marketing Team Leader",
+      "company": "CADT Digital Business",
+      "description": "A real business project where a team developed and executed marketing strategies to promote products and generate revenue.",
+      "image": "image.png",
+      "items": [
+        "Led a team of 4 to plan and execute marketing strategies",
+        "Created short-form video content and visual materials for promotion",
+        "Achieved USD 100 in sales within one week"
+      ]
+    },
+    {
+      "id": 3,
+      "date": "Training",
+      "title": "ALCPP Program",
+      "company": "Soft Skills Training | Phnom Penh",
+      "description": "Professional development training focused on leadership, personal growth, and essential soft skills.",
+      "image": "Alcpp2.jpg",
+      "items": [
+        "Developed leadership and teamwork skills",
+        "Strengthened growth mindset and adaptability",
+        "Improved problem-solving, communication, and confidence"
+      ]
+    },
+    {
+      "id": 4,
+      "date": "Volunteer",
+      "title": "Khoding Hero 2024",
+      "company": "Volunteer Teacher | Siem Reap",
+      "description": "Teaching students basic coding and digital literacy.",
+      "image": "photo_2024-08-08_15-55-04.jpg",
+      "items": [
+        "Taught basic coding and digital literacy to high school students",
+        "Collaborated with a volunteer team to deliver engaging lessons",
+        "Integrated life skills such as communication and problem-solving"
+      ]
+    },
+    {
+      "id": 5,
+      "date": "Volunteer",
+      "title": "Robocon 2025",
+      "company": "Event Volunteer | Phnom Penh",
+      "description": "Robotics competition event showcasing innovation and teamwork.",
+      "image": "Robocon.jpg",
+      "items": [
+        "Supported event operations to ensure smooth coordination",
+        "Assisted participants and observed team collaboration",
+        "Gained experience in teamwork, communication, and event support"
+      ]
+    },
+    {
+      "id": 6,
+      "date": "Volunteer",
+      "title": "ACET-2025",
+      "company": "Facilitator | CADT",
+      "description": "Academic event focused on student engagement and collaborative learning.",
+      "image": "Acet.jpg",
+      "items": [
+        "Supported event operations to ensure smoothness",
+        "Assisted participants with guidance and coordination",
+        "Enhanced communication and teamwork skills"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": 1774594035412,
+      "name": "Bun chanseyha",
+      "email": "seyhachan697@gmail.com",
+      "message": "I love u",
+      "date": "Mar 27, 2026",
+      "read": false
+    },
+    {
+      "id": 1774590630361,
+      "name": "Bun chanseyha",
+      "email": "seyhachan697@gmail.com",
+      "message": "hry",
+      "date": "Mar 27, 2026",
+      "read": false
+    }
+  ],
+  "contactInfo": {
+    "email": "seyhachan697@gmail.com",
+    "telegram": "https://t.me/bun_chanseyha",
+    "linkedin": "https://www.linkedin.com/in/bun-chanseyha-7b7b88351/",
+    "phone": "+855 85 764 707"
+  }
+}

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bun Chanseyha - Digital Marketing & Content Creation Portfolio</title>
+  <meta name="description" content="Seyha - Digital Business student | Content Creator | Social Media Strategist" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --pink-500: #ec4899;
+      --pink-600: #db2777;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #fdf2f8 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .hero-area {
+      position: relative;
+      min-height: 85vh;
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #f0f9ff 100%);
+      overflow: hidden;
+    }
+
+    .hero-area::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
+      animation: wave-slide 11s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes wave-slide {
+      0%, 100% { transform: translateX(-130%); }
+      50% { transform: translateX(130%); }
+    }
+
+    .hero-reveal-item {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-reveal-item.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active, .reveal-left.active, .reveal-right.active {
+      opacity: 1; transform: translateY(0);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(90deg, var(--pink-500) 0%, var(--pink-600) 100%);
+      transition: all 0.35s ease;
+    }
+    .btn-gradient:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px -6px rgba(236, 72, 153, 0.35);
+    }
+
+    .bubble {
+      position: absolute;
+      background: linear-gradient(135deg, rgba(244,114,182,0.20), rgba(251,207,232,0.10));
+      border-radius: 50%;
+      box-shadow: 0 8px 25px -6px rgba(236,72,153,0.18);
+      animation: gentle-float 11s ease-in-out infinite;
+    }
+
+/* Floating animation */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* Glow effect */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 1.5rem;
+  background: linear-gradient(45deg, #ec4899, #f9a8d4, #ec4899);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* Smooth reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+/* Smooth reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Skill card hover */
+.skill-card {
+  transition: all 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.25);
+}
+
+/* Icon animation */
+.skill-card i {
+  transition: transform 0.4s ease;
+}
+
+.skill-card:hover i {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Glow border effect */
+.pink-skill-card {
+  border: 1px solid transparent;
+  background: white;
+}
+
+.pink-skill-card:hover {
+  border-color: #ec4899;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(45deg, #ec4899, #f9a8d4) border-box;
+}
+/* Initial hidden state */
+.hero-reveal-item, .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+/* Active state when revealed */
+.hero-reveal-item.show, .reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: stagger for multiple items */
+.hero-reveal-item:nth-child(1).show { transition-delay: 0.2s; }
+.hero-reveal-item:nth-child(2).show { transition-delay: 0.4s; }
+.hero-reveal-item:nth-child(3).show { transition-delay: 0.6s; }
+
+/* Bubble animation */
+@keyframes floatBubble {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); }
+  25% { transform: translateY(-20px) translateX(10px) rotate(10deg); }
+  50% { transform: translateY(-40px) translateX(-10px) rotate(-10deg); }
+  75% { transform: translateY(-20px) translateX(5px) rotate(5deg); }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+.bubble {
+  animation: floatBubble 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Optional: different speeds & delays for variety */
+.bubble:nth-child(1) { animation-duration: 9s; animation-delay: 0s; }
+.bubble:nth-child(2) { animation-duration: 12s; animation-delay: 2s; }
+.bubble:nth-child(3) { animation-duration: 10s; animation-delay: 1s; }
+
+.reveal img {
+  animation: floatImage 6s ease-in-out infinite;
+  will-change: transform;
+}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center px-6 sm:px-12 py-5 bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-pink-100/60">
+  <h1 class="font-extrabold text-2xl md:text-3xl tracking-tight bg-gradient-to-r from-pink-400 via-pink-500 to-pink-600 bg-clip-text text-transparent">
+    Bun Chanseyha
+  </h1>
+  <div class="hidden md:flex items-center gap-10 text-sm font-bold uppercase tracking-widest text-slate-600">
+    <a href="#about" class="hover:text-pink-600 transition">About</a>
+    <a href="#education" class="hover:text-pink-600 transition">Education</a>
+    <a href="#experience" class="hover:text-pink-600 transition">Experience</a>
+    <a href="#skills" class="hover:text-pink-600 transition">Skills</a>
+    <a href="#contact" class="hover:text-pink-600 transition">Contact</a>
+  </div>
+  <!--<a href="admin.html" class="text-pink-500 font-bold text-sm hover:text-pink-600 transition">Admin</a>-->
+  <button id="hamburgerBtn" class="md:hidden p-2 text-slate-800">
+    <i class="fas fa-bars text-2xl"></i>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="md:hidden fixed inset-x-0 top-[4.5rem] bg-white/95 backdrop-blur-xl shadow-xl -translate-y-full transition-transform duration-300 ease-out z-40">
+  <div class="flex flex-col items-center py-10 space-y-8 text-lg font-medium text-slate-700">
+    <a href="#about" onclick="closeMenu()" class="hover:text-pink-600 transition">About</a>
+    <a href="#education" onclick="closeMenu()" class="hover:text-pink-600 transition">Education</a>
+    <a href="#experience" onclick="closeMenu()" class="hover:text-pink-600 transition">Experience</a>
+    <a href="#skills" onclick="closeMenu()" class="hover:text-pink-600 transition">Skills</a>
+    <a href="#contact" onclick="closeMenu()" class="hover:text-pink-600 transition">Contact</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-area flex items-center px-6 relative">
+  <div class="bubbles absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="bubble w-[220px] h-[220px] top-[10%] left-[5%]"></div>
+    <div class="bubble w-[160px] h-[160px] bottom-[15%] right-[6%]"></div>
+    <div class="bubble w-[100px] h-[100px] top-[45%] right-[18%]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10 w-full">
+    <div class="reveal flex justify-center order-first md:order-last">
+      <div class="w-64 h-64 md:w-[450px] md:h-[450px] rounded-full border-[12px] border-white shadow-2xl overflow-hidden">
+        <img src="ai.jpg" class="w-full h-full object-cover" alt="Seyha Portrait">
+      </div>
+    </div>
+
+    <div class="text-center md:text-left">
+      <h1 id="hero-title" class="hero-reveal-item text-5xl md:text-7xl font-black leading-tight mb-4 text-slate-900">
+        Welcome to My <br><span class="text-pink-500">Portfolio</span>
+      </h1>
+      <p id="hero-subtitle" class="hero-reveal-item text-slate-500 text-lg md:text-xl font-medium mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed">
+        Digital Business student focused on Marketing Strategy and Professional Content Creation.
+      </p>
+      <div class="hero-reveal-item">
+        <a href="#about" class="btn-gradient text-white px-10 py-4 rounded-2xl font-bold inline-block shadow-lg">
+          Learn More About Me
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-6xl mx-auto py-24 px-6">
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+<div class="reveal glow-border rounded-3xl overflow-hidden shadow-2xl border-4 border-white float-slow mx-auto max-w-sm">
+  <img id="about-image"
+    src="White Simple Student CV Resume (3).jpg"
+    class="w-full h-auto object-cover transition-transform duration-500"
+    alt="About Seyha"
+    loading="lazy"
+  />
+</div>
+    </div>
+
+    <div class="reveal text-center md:text-left">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        About Me
+        <span class="block w-24 h-1.5 mt-4 mx-auto md:mx-0 bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></span>
+      </h2>
+      <p class="text-slate-600 leading-relaxed text-lg mb-6">
+        I’m a third-year Digital Business student at CADT, specializing in E-Commerce. I enjoy turning creative ideas into engaging content and strategic campaigns that deliver real results. By combining creativity with consistency and data-driven decision-making, I aim to help brands grow their online presence and reach the right audience effectively.
+      <p class="text-slate-600 leading-relaxed text-lg">
+        I’m passionate about exploring the latest trends in digital marketing and experimenting with different content formats, from short videos to social media campaigns. Through both academic projects and hands-on experience, I’ve developed the skills to craft strategies that are not only creative but also measurable and impactful, ensuring every campaign leaves a meaningful impression.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="py-20 md:py-28 px-5 sm:px-8 lg:px-12 bg-gradient-to-b from-pink-50/40 to-white">
+  <div class="max-w-7xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-5">
+      Education
+      <span class="block w-20 h-1.5 mt-4 mx-auto bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></span>
+    </h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-9 lg:gap-10 mt-12 md:mt-16">
+      <!-- CADT Card -->
+      <div class="relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 pt-14 pb-10 px-7 md:px-9">
+        <div class="absolute -top-0 left-5 md:left-6 z-10 bg-pink-500 text-white text-xs font-semibold px-5 py-1.5 rounded-full shadow-md">2024 – Present</div>
+        <h2 class="text-xl md:text-2xl font-bold mb-4 text-gray-800">Cambodia Academy of Digital Technology</h2>
+        <p class="text-gray-600 mb-6 text-base">Bachelor of Digital Business – Specialize in E-Commerce</p>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> E-Marketing & Web Strategy</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Marketing Research</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Branding & Product Development</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Advertising and Sales</li>
+        </ul>
+        <a href="cadt.html" class="block w-full py-3 text-pink-500 text-sm font-bold hover:text-pink-600 transition text-center">Learn More →</a>
+      </div>
+
+      <!-- High School Card -->
+      <div class="relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 pt-14 pb-10 px-7 md:px-9">
+        <div class="absolute -top-0 left-5 md:left-6 z-10 bg-pink-500 text-white text-xs font-semibold px-5 py-1.5 rounded-full shadow-md">2018 – 2023</div>
+        <h3 class="text-xl md:text-2xl font-bold mb-4 text-gray-800">Sonny Wu Samrong Thom High School</h3>
+        <p class="text-gray-600 mb-6 text-base">Secondary & Upper Secondary Education</p>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Mathematics</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Khmer Literature</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Science & Technology</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> English</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Biology</li>
+        </ul>
+        <a href="h-school.html" class="block w-full py-3 text-pink-500 text-sm font-bold hover:text-pink-600 transition text-center">Learn More →</a>
+      </div>
+
+      <!-- Primary Card -->
+      <div class="relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 pt-14 pb-10 px-7 md:px-9">
+        <div class="absolute -top-0 left-5 md:left-6 z-10 bg-pink-500 text-white text-xs font-semibold px-5 py-1.5 rounded-full shadow-md">2012 – 2017</div>
+        <h3 class="text-xl md:text-2xl font-bold mb-4 text-gray-800">Prek Treng Primary School</h3>
+        <p class="text-gray-600 mb-6 text-base">Primary Education</p>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Mathematics</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Science</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Khmer Language</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> English (basic)</li>
+          <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Social Studies & Morals</li>
+        </ul>
+        <a href="primary.html" class="block w-full py-3 text-pink-500 text-sm font-bold hover:text-pink-600 transition text-center">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-24 px-6 bg-gradient-to-b from-white to-pink-50">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-14 relative">
+      Experience
+      <span class="block w-20 h-1.5 mt-4 mx-auto bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></span>
+    </h1>
+    <div id="experience-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <!-- Card 1: Little Duckling -->
+      <div class="reveal-left group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">Jun – Sep 2025</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="IMG_8937.JPG" class="w-full h-48 object-cover rounded-2xl" alt="Little Duckling Internship">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">Content Creator & Writer</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">Little Duckling | Passion Group</h3>
+          <p class="text-sm text-gray-600 mb-4">A hands-on internship focused on social media content creation, digital marketing, and brand communication.</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Planned and managed monthly social media content calendars</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Created captions, short-form videos, and visual content using Canva and CapCut</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl mt-0.5">✔</span> Scheduled and published posts to maintain consistent online presence</li>
+          </ul>
+         <!--<a href="project1.html" class="mt-auto block text-center py-2 rounded-xl border border-pink-200 text-pink-500 font-semibold hover:bg-pink-50 transition">Learn More →</a>-->
+        </div>
+      </div>
+
+      <!-- Card 2: CADT Project -->
+      <div class="reveal-right group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">CADT Project</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="image.png" class="w-full h-48 object-cover rounded-2xl" alt="CADT Marketing Project">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">Marketing Team Leader</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">CADT Digital Business</h3>
+          <p class="text-sm text-gray-600 mb-4">A real business project where a team developed and executed marketing strategies to promote products and generate revenue.</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Led a team of 4 to plan and execute marketing strategies</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Created short-form video content and visual materials for promotion</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Achieved USD 100 in sales within one week</li>
+          </ul>
+          <!--<a href="project2.html" class="mt-auto block text-center py-2 rounded-xl border border-pink-200 text-pink-500 font-semibold hover:bg-pink-50 transition">Learn More →</a>-->
+        </div>
+      </div>
+
+      <!-- Card 3: ALCPP Program -->
+      <div class="reveal-left group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">Training</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="Alcpp2.jpg" class="w-full h-48 object-cover rounded-2xl" alt="ALCPP Soft Skills Program">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">ALCPP Program</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">Soft Skills Training | Phnom Penh</h3>
+          <p class="text-sm text-gray-600 mb-4">Professional development training focused on leadership, personal growth, and essential soft skills.</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Developed leadership and teamwork skills</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Strengthened growth mindset and adaptability</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Improved problem-solving, communication, and confidence</li>
+          </ul>
+          <!--<a href="ALCPP.html" class="mt-auto block text-center py-2 rounded-xl border border-pink-200 text-pink-500 font-semibold hover:bg-pink-50 transition">Learn More →</a>-->
+        </div>
+      </div>
+
+      <!-- Card 4: Khoding Hero 2024 -->
+      <div class="reveal-right group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">Volunteer</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="photo_2024-08-08_15-55-04.jpg" class="w-full h-48 object-cover rounded-2xl" alt="Khoding Hero 2024">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">Khoding Hero 2024</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">Volunteer Teacher | Siem Reap</h3>
+          <p class="text-sm text-gray-600 mb-4">Teaching students basic coding and digital literacy.</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Taught basic coding and digital literacy to high school students</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Collaborated with a volunteer team to deliver engaging lessons</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Integrated life skills such as communication and problem-solving</li>
+          </ul>
+          <!--<a href="khoding.html" class="mt-auto block text-center py-2 rounded-xl border border-pink-200 text-pink-500 font-semibold hover:bg-pink-50 transition">Learn More →</a>-->
+        </div>
+      </div>
+
+      <!-- Card 5: Robocon 2025 -->
+      <div class="reveal-left group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">Volunteer</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="Robocon.jpg" class="w-full h-48 object-cover rounded-2xl" alt="Robocon 2025">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">Robocon 2025</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">Event Volunteer | Phnom Penh</h3>
+          <p class="text-sm text-gray-600 mb-4">Robotics competition event showcasing innovation and teamwork.</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Supported event operations to ensure smooth coordination</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Assisted participants and observed team collaboration</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Gained experience in teamwork, communication, and event support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card 6: ACET-2025 -->
+      <div class="reveal-right group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">Volunteer</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="Acet.jpg" class="w-full h-48 object-cover rounded-2xl" alt="ACET 2025">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">ACET-2025</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">Facilitator | CADT</h3>
+          <p class="text-sm text-gray-600 mb-4">Academic event focused on student engagement and collaborative learning.</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Supported event operations to ensure smoothness</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Assisted participants with guidance and coordination</li>
+            <li class="flex items-start gap-3"><span class="text-pink-500 text-xl">✔</span> Enhanced communication and teamwork skills</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SKILLS -->
+<section id="skills" class="py-24 px-6 bg-white/40">
+  <div class="max-w-5xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-10 relative">
+      Skills
+      <span class="block w-20 h-1.5 mt-4 mx-auto bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></span>
+    </h1>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-bullhorn text-4xl text-pink-500"></i>
+        <span class="font-semibold text-center">Social Media Strategy</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-pen-nib text-4xl text-pink-500"></i>
+        <span class="font-semibold text-center">Content Creation</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-ad text-4xl text-pink-500"></i>
+        <span class="font-semibold text-center">Digital Advertising</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fab fa-python text-3xl text-pink-500"></i>
+        <span class="font-semibold text-center">Python</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-code text-3xl text-pink-500"></i>
+        <span class="font-semibold text-center">HTML + CSS</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-laptop-code text-3xl text-pink-500"></i>
+        <span class="font-semibold text-center">Web Development</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-figma text-3xl text-pink-500"></i>
+        <span class="font-semibold text-center">UX/UI Design</span>
+      </div>
+      <div class="skill-card pink-skill-card p-6 rounded-2xl flex flex-col items-center gap-4">
+        <i class="fas fa-search text-3xl text-pink-500"></i>
+        <span class="font-semibold text-center">Market Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-6 scroll-mt-20 bg-slate-50">
+  <div class="max-w-5xl mx-auto">
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-10 relative">
+      Get in Touch
+      <span class="block w-20 h-1.5 mt-4 mx-auto bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></span>
+    </h1>
+
+    <div class="grid md:grid-cols-2 gap-12 items-stretch">
+      <!-- Contact Info (White Card) -->
+      <div class="bg-white p-10 md:p-12 flex flex-col justify-between rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-300">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold text-pink-600 mb-10">Let's Connect</h3>
+          <div class="space-y-8 text-slate-700">
+            <a href="mailto:seyhachan697@gmail.com" class="flex items-center gap-5 group hover:text-pink-600 transition">
+              <div class="w-12 h-12 rounded-full bg-pink-50 flex items-center justify-center text-pink-500 text-xl group-hover:bg-pink-500 group-hover:text-white transition-all duration-300">
+                <i class="far fa-envelope"></i>
+              </div>
+              <span class="font-medium">seyhachan697@gmail.com</span>
+            </a>
+            <a href="https://t.me/bun_chanseyha" target="_blank" class="flex items-center gap-5 group hover:text-pink-600 transition">
+              <div class="w-12 h-12 rounded-full bg-pink-50 flex items-center justify-center text-pink-500 text-xl group-hover:bg-pink-500 group-hover:text-white transition-all duration-300">
+                <i class="fab fa-telegram-plane"></i>
+              </div>
+              <span class="font-medium">Telegram: @bun_chanseyha</span>
+            </a>
+            <a href="https://www.linkedin.com/in/bun-chanseyha-7b7b88351/" target="_blank" class="flex items-center gap-5 group hover:text-pink-600 transition">
+              <div class="w-12 h-12 rounded-full bg-pink-50 flex items-center justify-center text-pink-500 text-xl group-hover:bg-pink-500 group-hover:text-white transition-all duration-300">
+                <i class="fab fa-linkedin-in"></i>
+              </div>
+              <span class="font-medium">LinkedIn: Bun Chanseyha</span>
+            </a>
+            <div class="flex items-center gap-5">
+              <div class="w-12 h-12 rounded-full bg-pink-50 flex items-center justify-center text-pink-500 text-xl">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <span class="font-medium">+855 85 764 707</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-slate-100">
+          <p class="text-sm font-bold text-slate-400 uppercase tracking-wider">Availability</p>
+          <p class="text-base font-medium text-slate-600 mt-2">Contact me for Digital Marketing, Social Media, or Content Creator opportunities.</p>
+        </div>
+      </div>
+
+<!-- Contact Form (White Card) -->
+<!-- Contact Form -->
+<div class="bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-300">
+  <form id="contactForm" class="space-y-7">
+    <div>
+      <label class="block text-xs md:text-sm font-bold text-slate-500 mb-2 uppercase tracking-wider">Full Name</label>
+      <input type="text" id="name" name="name" required placeholder="Your name" 
+             class="w-full px-5 py-4 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-4 focus:ring-pink-50/50 outline-none transition-all bg-slate-50/50"/>
+    </div>
+    <div>
+      <label class="block text-xs md:text-sm font-bold text-slate-500 mb-2 uppercase tracking-wider">Email Address</label>
+      <input type="email" id="email" name="email" required placeholder="your.email@example.com" 
+             class="w-full px-5 py-4 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-4 focus:ring-pink-50/50 outline-none transition-all bg-slate-50/50"/>
+    </div>
+    <div>
+      <label class="block text-xs md:text-sm font-bold text-slate-500 mb-2 uppercase tracking-wider">Your Message</label>
+      <textarea id="message" name="message" required rows="5" placeholder="Hi Seyha, I'd like to discuss..." 
+                class="w-full px-5 py-4 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-4 focus:ring-pink-50/50 outline-none resize-none transition-all bg-slate-50/50"></textarea>
+    </div>
+    <button id="submitBtn" type="submit" 
+            class="btn-gradient w-full py-5 rounded-xl text-white font-bold text-sm md:text-base uppercase tracking-widest shadow-lg hover:shadow-xl transition">
+      Send Message
+    </button>
+    <p id="formStatus" class="text-center text-sm font-medium min-h-[1.5rem]"></p>
+  </form>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="py-8 text-center text-gray-500 text-sm">
+  © 2026 Bun Chanseyha. All rights reserved.
+</footer>
+
+<script>
+  
+// Reveal animation
+function revealOnScroll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) {
+      el.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// Form handling
+// Contact Form - Connected to backend
+const form = document.getElementById('contactForm');
+const statusEl = document.getElementById('formStatus');
+const button = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  button.textContent = "Sending...";
+  button.disabled = true;
+  statusEl.textContent = "";
+
+  const formData = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    message: document.getElementById('message').value.trim()
+  };
+
+  try {
+    const response = await fetch('/api/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      statusEl.textContent = "✅ Message sent successfully! Thank you.";
+      statusEl.className = "text-green-500 text-center";
+      form.reset();
+    } else {
+      statusEl.textContent = result.error || "❌ Failed to send message.";
+      statusEl.className = "text-red-500 text-center";
+    }
+  } catch (error) {
+    console.error(error);
+    statusEl.textContent = "❌ Network error. Make sure the server is running.";
+    statusEl.className = "text-red-500 text-center";
+  }
+
+  button.textContent = "Send Message";
+  button.disabled = false;
+});
+
+// ==================== PORTFOLIO DATA ====================
+let data = JSON.parse(localStorage.getItem('seyhaPortfolioData')) || {
+  visitors: 0,
+  hero: { 
+    title: "Welcome to My <br><span class='text-pink-500'>Portfolio</span>", 
+    subtitle: "Digital Business student focused on Marketing Strategy and Professional Content Creation." 
+  },
+  about: {
+    text1: "I’m a third-year Digital Business student at CADT, specializing in E-Commerce. I enjoy turning creative ideas into engaging content and strategic campaigns that deliver real results. By combining creativity with consistency and data-driven decision-making, I aim to help brands grow their online presence.",
+    text2: "I’m passionate about exploring the latest trends in digital marketing and experimenting with different content formats, from short videos to social media campaigns.",
+    image: "White Simple Student CV Resume (3).jpg"
+  },
+  experiences: [
+    {
+      id: 1,
+      date: "Jun – Sep 2025",
+      title: "Content Creator & Writer",
+      company: "Little Duckling | Passion Group",
+      description: "A hands-on internship focused on social media content creation, digital marketing, and brand communication.",
+      items: [
+        "Planned and managed monthly social media content calendars",
+        "Created captions, short-form videos, and visual content using Canva and CapCut",
+        "Scheduled and published posts to maintain consistent online presence"
+      ],
+      image: "IMG_8937.JPG"
+    },
+    {
+      id: 2,
+      date: "CADT Project",
+      title: "Marketing Team Leader",
+      company: "CADT Digital Business",
+      description: "A real business project where a team developed and executed marketing strategies to promote products and generate revenue.",
+      items: [
+        "Led a team of 4 to plan and execute marketing strategies",
+        "Created short-form video content and visual materials for promotion",
+        "Achieved USD 100 in sales within one week"
+      ],
+      image: "image.png"
+    },
+    {
+      id: 3,
+      date: "Training",
+      title: "ALCPP Program",
+      company: "Soft Skills Training | Phnom Penh",
+      description: "Professional development training focused on leadership, personal growth, and essential soft skills.",
+      items: [
+        "Developed leadership and teamwork skills",
+        "Strengthened growth mindset and adaptability",
+        "Improved problem-solving, communication, and confidence"
+      ],
+      image: "Alcpp2.jpg"
+    },
+    {
+      id: 4,
+      date: "Volunteer",
+      title: "Khoding Hero 2024",
+      company: "Volunteer Teacher | Siem Reap",
+      description: "Teaching students basic coding and digital literacy.",
+      items: [
+        "Taught basic coding and digital literacy to high school students",
+        "Collaborated with a volunteer team to deliver engaging lessons",
+        "Integrated life skills such as communication and problem-solving"
+      ],
+      image: "photo_2024-08-08_15-55-04.jpg"
+    },
+    {
+      id: 5,
+      date: "Volunteer",
+      title: "Robocon 2025",
+      company: "Event Volunteer | Phnom Penh",
+      description: "Robotics competition event showcasing innovation and teamwork.",
+      items: [
+        "Supported event operations to ensure smooth coordination",
+        "Assisted participants and observed team collaboration",
+        "Gained experience in teamwork, communication, and event support"
+      ],
+      image: "Robocon.jpg"
+    },
+    {
+      id: 6,
+      date: "Volunteer",
+      title: "ACET-2025",
+      company: "Facilitator | CADT",
+      description: "Academic event focused on student engagement and collaborative learning.",
+      items: [
+        "Supported event operations to ensure smoothness",
+        "Assisted participants with guidance and coordination",
+        "Enhanced communication and teamwork skills"
+      ],
+      image: "Acet.jpg"
+    }
+  ],
+  messages: []
+};
+
+// Increment visitor count
+data.visitors = (data.visitors || 0) + 1;
+localStorage.setItem('seyhaPortfolioData', JSON.stringify(data));
+
+// ==================== RENDER FUNCTIONS ====================
+
+function renderHero() {
+  document.getElementById('hero-title').innerHTML = data.hero.title;
+  document.getElementById('hero-subtitle').textContent = data.hero.subtitle;
+}
+
+function renderAbout() {
+  document.getElementById('about-text1').textContent = data.about.text1;
+  document.getElementById('about-text2').textContent = data.about.text2;
+  const aboutImg = document.getElementById('about-image');
+  if (aboutImg) aboutImg.src = data.about.image;
+}
+
+function renderExperiences() {
+  const container = document.getElementById('experience-list');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  data.experiences.forEach(exp => {
+    const cardHTML = `
+      <div class="reveal group bg-white flex flex-col rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl">
+        <div class="pt-6 flex justify-center">
+          <div class="bg-gradient-to-r from-pink-500 to-pink-400 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-md">${exp.date}</div>
+        </div>
+        <div class="px-6 mt-4">
+          <img src="${exp.image}" class="w-full h-48 object-cover rounded-2xl" alt="${exp.title}" loading="lazy">
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h2 class="text-xl font-bold text-gray-900">${exp.title}</h2>
+          <h3 class="text-pink-500 font-semibold mb-2">${exp.company}</h3>
+          <p class="text-sm text-gray-600 mb-4">${exp.description}</p>
+          <ul class="space-y-2 text-gray-600 text-sm mb-6">
+            ${exp.items.map(item => `
+              <li class="flex items-start gap-3">
+                <span class="text-pink-500 text-xl mt-0.5">✔</span> ${item}
+              </li>
+            `).join('')}
+          </ul>
+          <a href="#" class="mt-auto block text-center py-2 rounded-xl border border-pink-200 text-pink-500 font-semibold hover:bg-pink-50 transition">Learn More →</a>
+        </div>
+      </div>
+    `;
+    container.innerHTML += cardHTML;
+  });
+}
+
+// ==================== MOBILE MENU ====================
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+if (hamburgerBtn && mobileMenu) {
+  hamburgerBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('-translate-y-full');
+  });
+}
+
+function closeMenu() {
+  if (mobileMenu) mobileMenu.classList.add('-translate-y-full');
+}
+
+// ==================== REVEAL ANIMATIONS ====================
+function handleScrollReveals() {
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .hero-reveal-item').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      el.classList.add('active', 'visible');
+    }
+  });
+}
+
+// Initialize everything
+window.addEventListener('load', () => {
+  renderHero();
+  renderAbout();
+  renderExperiences();
+
+  // Hero reveal
+  document.querySelectorAll('.hero-reveal-item').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 300 + i * 200);
+  });
+
+  handleScrollReveals();
+});
+
+
+
+window.addEventListener('scroll', handleScrollReveals);
+setTimeout(handleScrollReveals, 800);
+</script>
+</body>
+</html>
